@@ -1,0 +1,314 @@
+[
+  {
+    "id": "ch00-s1",
+    "chapter": 0,
+    "title": "Bir Tıkın Yolculuğu",
+    "text": "Parmağınız ekrana değdiğinde, aslında küçük bir yolculuk başlar. Telefonunuzdaki uygulama bir istek üretir; bu istek önce kablosuz erişim noktasına, oradan switch'e, güvenlik duvarına ve yönlendiriciye ulaşır. Yönlendirici, adresin ön ekine bakarak paketi doğru yola çıkarır. Paket servis sağlayıcının ağından geçer, belki okyanus aşar, bir veri merkezindeki sunucuya ulaşır. Yanıt aynı yolu tersine kat eder. Tüm bu zincir çoğu zaman bir saniyeden kısa sürer; siz yalnızca fotoğrafın açıldığını görürsünüz. Ama ağ mühendisliği, görünmeyen bu yolculuğun her durağını anlamakla başlar."
+  },
+  {
+    "id": "ch00-s2",
+    "chapter": 0,
+    "title": "LAN'dan WAN'a",
+    "text": "Bir ağı anlamanın ilk adımı ölçeğine bakmaktır. Kişisel alan ağı birkaç metre içinde telefonunuzla kulaklığınızı bağlar. Yerel alan ağı, yani LAN, bir binadaki cihazları yüksek hızla bir araya getirir; kablosuz hali WLAN olarak adlandırılır. Kampüs ve şehir ölçeğinde MAN, şehirler ve kıtalar arasında ise geniş alan ağı WAN devreye girer. Veri merkezlerinde depolama trafiği için ayrı bir SAN bulunur. İnternet ise bunların hiçbiri tek başına değildir: binlerce bağımsız otonom sistemin BGP ile birbirine bağlandığı ağların ağıdır. VPN ise fiziksel yoldan bağımsız, şifreli mantıksal bir tünel kurar."
+  },
+  {
+    "id": "ch00-s3",
+    "chapter": 0,
+    "title": "Ağın Şekli: Topolojiler",
+    "text": "Bir ağın şekli, onun kaderini belirler. Günümüz yerel ağlarında neredeyse her cihaz merkezdeki bir switch'e ayrı kabloyla bağlanır: yıldız topolojisi. Omurgada ise tek hata noktası bırakmamak için yedekli bağlantılar, yani kısmi mesh kullanılır. Kurumsal ağlar erişim, dağıtım ve çekirdek katmanlarına ayrılır. Veri merkezlerinde her yaprak switch'in her omurga switch'ine bağlandığı spine-leaf mimarisi vardır; böylece iki sunucu arasındaki yol hep sabit sayıda atlamadır. Kullanıcıdan uygulamaya giden trafiğe kuzey-güney, sunucular arasındaki yoğun trafiğe doğu-batı diyoruz."
+  },
+  {
+    "id": "ch00-s4",
+    "chapter": 0,
+    "title": "Cihazlar ve Trafik",
+    "text": "Ağ odasındaki her kutu farklı bir soruyu yanıtlar. Switch aynı ağdaki çerçeveleri MAC adresine göre iletir. Router farklı IP ağlarını birbirine bağlar ve en iyi yolu seçer. Güvenlik duvarı politikalara göre trafiği izin verir ya da engeller. Erişim noktası kablosuz istemcileri kablolu ağa köprüler; yük dengeleyici istekleri sağlıklı sunuculara dağıtır. Trafik de tek tür değildir: unicast tek alıcıya, broadcast ağdaki herkese, multicast bir gruba, anycast ise en yakın örneğe gider. Bir sorunla karşılaştığınızda önce hangi cihazın ve hangi trafik türünün devrede olduğunu sormak, sizi çözüme yaklaştırır."
+  },
+  {
+    "id": "ch01-s1",
+    "chapter": 1,
+    "title": "Neden Katmanlı Model?",
+    "text": "Karmaşık bir gönderimi tek parça halinde düşünmek yerine katmanlara ayırmak, hem tasarımı hem de sorun çözmeyi kolaylaştırır. Katmanlı modelde her katman yalnızca kendi işinden sorumludur ve üstteki katmana standart bir hizmet sunar. Uygulama, verinin ne anlama geldiğini bilir; taşıma katmanı hangi uygulamaya ve hangi sırayla ulaşacağını; ağ katmanı paketin hedef ağını; veri bağlantısı ise yerel ortamda bir sonraki durağa nasıl gideceğini çözer. Bu ayrım sayesinde aynı web tarayıcısı kablolu Ethernet üzerinden de, Wi-Fi üzerinden de, fiber altyapıdan da çalışabilir. Bir katmanı değiştirmek diğerlerini baştan yazmayı gerektirmez. Katmanlı düşünmek, ağ mühendisinin ortak dilidir."
+  },
+  {
+    "id": "ch01-s2",
+    "chapter": 1,
+    "title": "OSI'nin Yedi Katmanı",
+    "text": "OSI modeli, ağ iletişimini yedi katmanda tanımlar. En altta fiziksel katman vardır: kablolar, ışıklar ve elektriksel işaretler. Onun üstünde veri bağlantısı katmanı, çerçeveler, MAC adresleri ve hata denetimiyle ilgilenir. Ağ katmanı IP adresleriyle paketin hedefe yolunu planlar. Taşıma katmanı TCP veya UDP ile hangi uygulamaya, hangi sırayla ve güvenilir biçimde ulaşılacağını yönetir. Oturum, sunum ve uygulama katmanları ise oturum yönetimi, şifreleme ve kodlama ile doğrudan uygulamaya hizmet eder. İnternet pratiğinde bu üst üç katman çoğunlukla uygulama katmanında birleşir ve beş katmanlı TCP/IP modeli kullanılır. İkisi arasındaki eşleşmeyi bilmek, sınavda da sahada da işinize yarar."
+  },
+  {
+    "id": "ch01-s3",
+    "chapter": 1,
+    "title": "Kapsülleme: Mektup Zarfları",
+    "text": "Veri aşağı doğru katman katman inerken her katman üstteki veriyi kendi başlığıyla sarar; buna kapsülleme denir. Uygulama katmanındaki bir HTTP isteği, taşıma katmanında TCP başlığı eklenerek segmente dönüşür. Bu başlıkta kaynak ve hedef portlar, sıra numarası ve onay bilgisi bulunur. Ağ katmanında segmente IP başlığı eklenir; kaynak ve hedef IP adresleri, protokol ve yaşam süresi TTL alanı yazılır. Artık elimizde bir paket vardır. Veri bağlantısı katmanında ise Ethernet başlığı ve sonunda CRC hata denetimi eklenerek çerçeve oluşur. En altta her şey bitlere ve fiziksel işaretlere dönüşür. Alıcıda bu işlem tersine çalışır: her katman kendi başlığını okur, söker ve kalan veriyi üst katmana teslim eder. Terimleri karıştırmayın: segment, paket, çerçeve."
+  },
+  {
+    "id": "ch01-s4",
+    "chapter": 1,
+    "title": "Katman Katman Sorun Avı",
+    "text": "Bir kullanıcı internete çıkamadığını söylediğinde, katmanlı model bir kontrol listesine dönüşür. Önce fiziksel katmana bakın: kablo takılı mı, port ışığı yanıyor mu, adaptör etkin mi? Veri bağlantısında switch portu doğru VLAN'da mı, MAC öğrenilmiş mi, kablosuz bağlantı kurulmuş mu? Ağ katmanında cihaz geçerli bir IP almış mı, ağ geçidine ve hedefe ulaşabiliyor mu? Taşıma katmanında uygulamanın portu dinliyor mu, güvenlik duvarı bağlantıyı engelliyor mu? Son olarak uygulama ve isim çözümleme tarafına bakın: DNS doğru cevap veriyor mu, sertifika geçerli mi? Sorunu katman sırasına göre daraltmak, rastgele deneme yanılmadan çok daha hızlıdır. Aşağıdan yukarı, yukarıdan aşağı ya da ortadan ikiye bölerek ilerleyebilirsiniz."
+  },
+  {
+    "id": "ch02-s1",
+    "chapter": 2,
+    "title": "Bakır: Çift Burgu",
+    "text": "Bakır kabloda veri, iki iletken arasındaki gerilim farkıyla taşınır. Ethernet kablosundaki sekiz damar, ikişerli çiftler halinde burgu yapılmıştır. Burgu, komşu tellerden gelen girişimi ve yansımaları dengeler; alıcı tarafındaki diferansiyel sinyal bu ortak gürültüyü reddeder. Kategoriler arttıkça bant genişliği ve gürültü bağışıklığı yükselir. Cat5e gigabit Ethernet için yeterlidir; Cat6 kısa mesafede on gigabit taşıyabilir; Cat6A on gigabit hızı yüz metreye kadar korur. Uçtan uca kanal sınırı yüz metredir: doksan metre kalıcı kablolama ve on metre patch kablo. Kabloyu sonlandırırken T568A ya da T568B renk sırası kullanılır; iki uçta aynı standart olmalıdır."
+  },
+  {
+    "id": "ch02-s2",
+    "chapter": 2,
+    "title": "Fiber: Işıkla Gigabit",
+    "text": "Fiber optikte veri, cam çekirdeğin içinde ışık darbeleriyle ilerler. Işığın çekirdekten dışarı kaçmamasını sağlayan şey, kılıf ile çekirdek arasındaki kırılma indisi farkıyla oluşan tam iç yansımadır. Çok modlu fiberin çekirdeği daha geniştir ve kısa mesafede ucuz lazerlerle çalışır; turuncu ya da akuamarin kablolarla görülür. Tek modlu fiber ise sarıdır, çok daha ince çekirdeğe sahiptir ve uzun mesafelere, kilometrelerce yola uygundur. Yüz gigabit ve üzeri hızlarda birden çok dalga boyu tek fiberde taşınabilir. Fiberin avantajı yalnızca hız değildir: elektromanyetik girişimden etkilenmez, uzun mesafede çok az zayıflar ve binalar arasında topraklama sorunu oluşturmaz."
+  },
+  {
+    "id": "ch02-s3",
+    "chapter": 2,
+    "title": "Ethernet Çerçevesi",
+    "text": "Yerel ağda veriyi taşıyan asıl zarf Ethernet çerçevesidir. Çerçeve, altı baytlık hedef MAC ve altı baytlık kaynak MAC adresiyle başlar. İki baytlık EtherType alanı, yükün içindeki protokolü söyler; örneğin IPv4 için sıfır x sıfır sekiz sıfır sıfır. Araya bir VLAN etiketi girmişse çerçeve dört bayt genişler: 802.1Q etiketi, VLAN kimliğini ve öncelik bilgisini taşır. Yük en az kırk altı, en çok bin beş yüz bayttır; standart MTU bin beş yüz bayttır. Sonda dört baytlık CRC-32 hata denetimi bulunur. Bozuk çerçeveler hedef tarafından sessizce atılır. Ethernet hızlandıkça sinyalleme değişse de çerçeve yapısı büyük ölçüde aynı kalmıştır."
+  },
+  {
+    "id": "ch02-s4",
+    "chapter": 2,
+    "title": "Kablo Seçimi ve Saha",
+    "text": "Kablo seçimi bir bütçe ve senaryo sorusudur. Bir ofis masası için Cat6 ile yüz metre Ethernet kablosu çoğu zaman yeterlidir. Binalar arası bir omurgada yıldırım ve topraklama farkı riskine karşı fiber tercih edilir; tek modlu fiber kilometrelerce yol alır. Veri merkezinde yüksek hız ve kısa mesafe için multimode fiber ya da doğrudan bağlantı kabloları kullanılır. Kablosuz erişim noktası ve IP kamera gibi cihazlarda PoE, gücü aynı Ethernet kablosundan taşır: 802.3af on beş buçuk watt, 802.3at otuz watt, 802.3bt altmış ya da doksan watt sunar. Saha test cihazıyla uzunluk, zayıflama ve pinout doğrulanır."
+  },
+  {
+    "id": "ch03-s1",
+    "chapter": 3,
+    "title": "32 Bitlik Kimlik",
+    "text": "Bir IPv4 adresi otuz iki bitten oluşur ve dört sekizlik gruba ayrılarak onluk tabanda yazılır. Adres aslında iki parçaya sahiptir: ağ kimliği ve o ağdaki cihazı gösteren ana makine kimliği. Hangi bitlerin ağa ait olduğunu alt ağ maskesi ya da bir eğik çizgiyle verilen ön ek uzunluğu belirler. Özel adres aralıkları tekrar kullanılabilir: 10 ile başlayan 8, 172.16 ile 172.31 arası 12 ve 192.168 ile başlayan 16 bitlik bloklar. Operatör ağlarında cihazlara 100.64.0.0 bölü on bloğundan CGNAT adresi verilebilir. Bir cihaz DHCP'den adres alamazsa 169.254 ile başlayan APIPA adresine düşer. IP adresi mantıksal konumu, MAC adresi ise fiziksel arayüzü tanımlar."
+  },
+  {
+    "id": "ch03-s2",
+    "chapter": 3,
+    "title": "Maske ve CIDR Matematiği",
+    "text": "Alt ağ maskesi, adresin nerede ağ nerede cihaz olduğunu ikili düzeyde ayırır. Bir adres ile maskeyi bit bit çarparsanız ağ adresini elde edersiniz. Ön ek uzunluğu, soldan başlayarak kaç bitin ağa sabitlendiğini söyler. Yirmi dört bit ön ekli bir ağda yüz yirmi sekiz adres vardır: biri ağ adresi, biri yayın adresi olmak üzere yüz yirmi altı cihaza adres verilebilir. Yirmi altı bitlik bir blokta ise kırk altı kullanılabilir adres bulunur ve blok boyutu altmış dört adrestir. Alt ağlar maske sınırlarına hizalanmalıdır; örneğin elli adres isteyen bir bölüme kırk altı yetmez, yüz yirmi sekizlik blok gerekir. Noktadan noktaya bağlantılarda RFC 3021 sayesinde otuz bir bitlik ön ek iki adresi de kullanır."
+  },
+  {
+    "id": "ch03-s3",
+    "chapter": 3,
+    "title": "Alt Ağ ve VLSM",
+    "text": "Bir kurumdaki bölümlere tek bir yirmi dört bitlik ağdan adres dağıtmak için alt ağlara bölme yapılır. VLSM, yani değişken uzunluklu alt ağ maskeleme, her bölüme ihtiyacı kadar büyüklük ayırır. Önce en kalabalık bölümden başlanır: diyelim yüz cihaz var, ona yüz yirmi sekizlik bir blok, yani yirmi beş bit ön ek verilir. Sonraki elli cihazlık bölüme altmış dörtlük bir blok, yani yirmi altı bit ön ek düşer. Yirmi beş cihazlık bölüme otuz iki, noktadan noktaya bağlantılara da küçük bloklar ayrılır. Her blok bir sonraki blok sınırından başlamalıdır. İyi bir adres planı büyüme payı bırakır, özetlenebilir ve dokümante edilmiştir. Aynı alt ağdaki cihazlar birbirine doğrudan ulaşırken, farklı alt ağlara giden trafik ağ geçidine yönlenir."
+  },
+  {
+    "id": "ch03-s4",
+    "chapter": 3,
+    "title": "IPv6: 128 Bitin Gücü",
+    "text": "IPv6 adresleri yüz yirmi sekiz bittir ve on altı bitlik sekiz grubun on altılık tabanda yazılmasıyla gösterilir. İçindeki sıfır gruplarını iki iki nokta üst üste ile kısaltabilirsiniz; bu kısaltma adres başına yalnızca bir kez kullanılabilir. Genellikle ilk yetmiş altı bit ağ ön eki, kalan kırk altı bit arayüz kimliğidir; yerel ağ bloğu çoğunlukla altmış dört bitlik olur. Belgelerde örnek adresler 2001:db8 ön ekiyle yazılır; bu aralık yalnızca dokümantasyon içindir. IPv6'da yayın adresi yoktur; komşu keşfi NDP, adres yapılandırması ise SLAAC ile yapılır. Her arayüz ayrıca fe80 ile başlayan bağlantı yerel adresi alır. Adres alanı o kadar geniştir ki uçtan uca yönlendirme NAT ihtiyacını çoğunlukla ortadan kaldırır."
+  },
+  {
+    "id": "ch04-s1",
+    "chapter": 4,
+    "title": "Switch ve MAC Tablosu",
+    "text": "Bir switch çerçeveyi aldığında önce kaynak MAC adresine bakar ve geldiği portu kendi MAC adres tablosuna yazar. Hedef MAC adresi tabloda yoksa çerçeveyi, geldiği port hariç tüm diğer portlara yollar; buna bilinmeyen unicast taşması denir. Hedef yanıt verdiğinde switch onun MAC adresini de öğrenir. Artık iki cihaz arasındaki trafik yalnızca ilgili porta gider; diğer cihazlar bu konuşmayı duymaz. Yayın çerçeveleri ise tüm portlara yayılır, çünkü hedef adres ff:ff:ff:ff:ff:ff'dir. Switch her portu ayrı bir çarpışma alanına ayırır ve tam çift yönlü iletişim sağlar. MAC tablosu kayıtları zamanla yaşlanır; cihaz başka porta taşındığında switch yeni portu öğrenir."
+  },
+  {
+    "id": "ch04-s2",
+    "chapter": 4,
+    "title": "VLAN: Tek Kablo, Çok Ağ",
+    "text": "Switch, tek bir fiziksel altyapı üzerinde birden çok mantıksal ağ oluşturmamıza izin verir: VLAN'lar. Bir VLAN kendi yayın alanına sahiptir; aynı VLAN'daki cihazlar birbirine Katman 2 üzerinden ulaşırken, farklı VLAN'lardaki cihazlar doğrudan konuşamaz. Bu ayrım güvenlik, performans ve yönetim kolaylığı sağlar: ofis, misafir, sesli telefonlar, kameralar ve yönetim ağları ayrı VLAN'larda toplanabilir. Farklı VLAN'lar arasında iletişim için Katman 3 yönlendirme gerekir; bu iş router üzerinde alt arayüzlerle ya da Katman 3 switch üzerindeki sanal arayüzlerle yapılır. Bir port varsayılan olarak tek bir VLAN'a atanır ve erişim portu denir. VLAN kimliği çerçeveye nasıl eklenir? Bir sonraki sahnede trunk bağlantılara bakıyoruz."
+  },
+  {
+    "id": "ch04-s3",
+    "chapter": 4,
+    "title": "Trunk ve 802.1Q",
+    "text": "Bir switch'ten diğerine birden çok VLAN taşımak gerektiğinde trunk bağlantı kullanılır. Trunk, gövde bağlantısıdır ve IEEE 802.1Q standardıyla çalışır. Gönderen switch, çerçevenin kaynak MAC adresinden sonra dört baytlık bir etiket ekler. Bu etiketin en önemli alanı on iki bitlik VLAN kimliğidir; ayrıca üç bitlik öncelik alanı ve uyumluluk biti bulunur. Etiketli çerçeve karşı switch'e ulaştığında switch etiketi okur, hangi VLAN'a ait olduğunu anlar ve erişim portundan gönderecekse etiketi çıkarır. Erişim portlarından gelen etiketsiz çerçeveler, portun atandığı VLAN'a girer. İki uçtaki yerel VLAN eşleşmezse trafik yanlış VLAN'a düşer; bu yüzden trunk yapılandırması dikkatle belgelenmelidir."
+  },
+  {
+    "id": "ch04-s4",
+    "chapter": 4,
+    "title": "Döngü Felaketi ve STP",
+    "text": "Yedeklilik için iki switch arasına ikinci bir kablo çekmek iyi fikirdir, diye düşünebilirsiniz. Ama Katman 2'de döngü oluşursa yayın çerçeveleri iki switch arasında sonsuza dek dönmeye başlar; MAC tabloları allak bullak olur ve ağ saniyeler içinde çöker. Yayılma ağacı protokolü, kısaca STP, bu felaketi önler. Switch'ler arasında kök köprü seçilir, her switch köke giden en iyi yolu hesaplar ve yedek bağlantı portlarını bloklar. Bağlantı koptuğunda bloklu port devreye girer. Modern ağlarda hızlı yakınsama için RSTP kullanılır. Yedekli bağlantının tüm bant genişliğini kullanmak istiyorsanız LACP ile bağlantı toplama yapılır; döngü yerine tek mantıksal bağlantı oluşur."
+  },
+  {
+    "id": "ch05-s1",
+    "chapter": 5,
+    "title": "Router'ın Yol Haritası",
+    "text": "Bir paket başka bir ağa gidiyorsa yolu bir yönlendirici çizer. Yönlendirici paketin hedef IP adresine bakar ve yönlendirme tablosunda en iyi eşleşmeyi arar. Tablodaki her satır bir hedef ağ, ön ek uzunluğu, çıkış arayüzü, sonraki atlama adresi ve bir metrik içerir. Paket bir atlamadan diğerine ilerlerken IP başlığındaki kaynak ve hedef adresler değişmez; ancak her yönlendirici yaşam süresi TTL değerini bir azaltır ve çerçeveyi yeni bağlantı için baştan oluşturur. Yani MAC adresleri her atlamada değişir, IP adresleri uçtan uca kalır. TTL sıfıra ulaşırsa paket atılır ve gönderene süre aşıldı mesajı döner. Böylece döngülerde sonsuza dek dönen paketler ağı boğamaz."
+  },
+  {
+    "id": "ch05-s2",
+    "chapter": 5,
+    "title": "En Uzun Ön Ek ve AD",
+    "text": "Bir hedef adrese birden çok rota uyabilir. Yönlendirici her zaman en uzun ön eki seçer; yani daha spesifik olan ağ kazanır. Örneğin yirmi dört bitlik bir rota, on altı bitlik rotaya göre önceliklidir; hiçbir özel rota uymuyorsa varsayılan rota devreye girer. Aynı ön ek uzunluğunda birden çok kaynak varsa yönetim mesafesi karşılaştırılır: doğrudan bağlı ağ sıfır, statik rota bir, EIGRP doksan, OSPF yüz on, RIP yüz yirmi ve iBGP iki yüz değerindedir. Yönetim mesafesi, farklı yöntemler arasında hangi bilgiye güvenileceğini söyler. Aynı protokol içindeki iki rota arasında ise metrik yarışır. Bu iki kavramı karıştırmamak, yönlendirme sorunlarını çözerken size zaman kazandırır."
+  },
+  {
+    "id": "ch05-s3",
+    "chapter": 5,
+    "title": "Statik, OSPF ve BGP",
+    "text": "Küçük ve basit ağlarda rotaları elle yazmak yeterlidir; buna statik yönlendirme denir ve varsayılan rota tüm bilinmeyen hedefleri bir kapıya yollar. Ağ büyüdükçe dinamik yönlendirme gerekir. OSPF, bağlantı durumu tabanlı bir iç ağ geçidi protokolüdür; her yönlendirici topolojiyi öğrenir ve en kısa yol ağacını hesaplar. Komşuluklar 224.0.0.5 ve 224.0.0.6 multicast adresleriyle kurulur; maliyet varsayılan olarak bant genişliğiyle ilişkilidir. Ağlar arasında, yani otonom sistemler arasında ise BGP çalışır. BGP TCP'nin 179 numaralı portunu kullanır ve yalnızca mesafeye bakmaz; rota seçiminde politikalar, anlaşmalar ve maliyetler belirleyicidir. İnternet'in yönlendirme haritası büyük ölçüde BGP kararlarıyla şekillenir."
+  },
+  {
+    "id": "ch05-s4",
+    "chapter": 5,
+    "title": "NAT ve Yüksek Erişilebilirlik",
+    "text": "Özel adresler İnternet'e doğrudan çıkamaz; burada ağ adresi çevirisi NAT devreye girer. Ev ve ofis yönlendiricileri çoğunlukla port adresi çevirisi yapar: İç ağdaki birden çok cihaz, dışarıya çıkarken farklı kaynak portlarıyla tek bir genel IP adresini paylaşır. Dönen yanıtlar çeviri tablosuna bakılarak doğru istemciye iletilir. Operatörlerin kullandığı CGNAT ise 100.64.0.0 bölü on aralığındadır ve dışarıdan port yönlendirmeyi zorlaştırır. Yüksek erişilebilirlik için iki yönlendirici, HSRP ya da açık standart VRRP ile istemcilere tek bir sanal IP adresi sunar; asıl cihaz arızalanınca yedek devralır. Böylece kullanıcılar kesintiyi fark etmez."
+  },
+  {
+    "id": "ch06-s1",
+    "chapter": 6,
+    "title": "Portlar ve Soketler",
+    "text": "Tek bir IP adresi üzerinde onlarca uygulama aynı anda çalışabilir. Hangi verinin hangi uygulamaya gideceğini taşıma katmanındaki port numaraları belirler. Bir IP adresi ile port numarasının birleşimine soket denir. Portlar üç aralığa ayrılır: sıfırdan 1023'e kadar iyi bilinen sistem portları, 1024 ile 49151 arası kayıtlı kullanıcı portları ve 49152 ile 65535 arası geçici istemci portları. SSH 22, DNS 53, HTTP 80, NTP 123, HTTPS 443, RDP 3389 gibi numaraları bilmek, komut satırında bağlantıları okumayı kolaylaştırır. Sunucular bir portta dinler; istemciler ise bağlantı kurarken işletim sisteminden geçici bir kaynak port alır. Bir bağlantı dörtlüyle tanımlanır: kaynak IP, kaynak port, hedef IP ve hedef port."
+  },
+  {
+    "id": "ch06-s2",
+    "chapter": 6,
+    "title": "TCP vs UDP",
+    "text": "Taşıma katmanında iki temel protokol vardır: TCP ve UDP. TCP bağlantı yönelimlidir; veriyi bayt akışı olarak numaralandırır, her segment için onay bekler, kaybolan veriyi yeniden gönderir ve akış ile tıkanıklık kontrolü yapar. Bu güvenilirlik doğru uygulamalar için harikadır ama gecikme ve başlık maliyeti getirir. UDP ise bağlantı kurmadan tek tek datagramlar gönderir; sıra, teslim ve tekrar garantisi vermez. Buna karşılık çok düşük gecikmelidir. Sesli görüşme, oyunlar, DNS sorguları ve canlı yayınlar UDP'yi tercih eder. Modern web'de HTTP/3, QUIC taşıma protokolünü UDP üzerinde çalıştırır ve güvenilirliği uygulama katmanında kendi kurar. Yani TCP ve UDP rakip değil, farklı ihtiyaçların araçlarıdır."
+  },
+  {
+    "id": "ch06-s3",
+    "chapter": 6,
+    "title": "Üç Yönlü El Sıkışma",
+    "text": "Bir TCP bağlantısı kurulmadan önce iki taraf birbirini tanımak zorundadır. İstemci sunucuya bir SYN segmenti gönderir ve kendi başlangıç sıra numarasını bildirir. Sunucu hem onay hem de kendi sıra numarasıyla bir SYN-ACK yanıtı verir. İstemci de ACK göndererek bağlantıyı kurar. Artık her iki taraf da sıra numaralarını ve pencerelerini bilir; veri alışverişi başlar. Alıcı her baytı onaylar, kaybolan segmentler zaman aşımıyla yeniden gönderilir. Bağlantıyı kapatmak için de benzer bir el sıkışma yapılır: FIN ve ACK değiş tokuşuyla her iki yön ayrı ayrı kapatılır. Wireshark gibi bir araçla bu adımları görmek, ağdaki gecikme ve kopmaların nedenini anlamanın en öğretici yollarından biridir."
+  },
+  {
+    "id": "ch06-s4",
+    "chapter": 6,
+    "title": "TLS ve Bağlantı Teşhisi",
+    "text": "HTTPS yalnızca 443 portuna bağlanmak değildir; TCP ya da QUIC bağlantısının üzerine TLS katmanı eklenir. TLS 1.3 el sıkışmasında iki taraf desteklenen şifre paketlerini, anahtar paylaşımını ve sunucu sertifikasını doğrular. Sertifika zinciri güvenilir bir kök sertifika otoritesine dayanır; alan adı eşleşmezse ya da süresi geçmişse tarayıcı uyarı verir. Şifreleme gizliliği, mesaj doğrulama kodu bütünlüğü ve sertifika kimlik doğrulamayı sağlar. Bir bağlantı açılmadığında sırayla bakın: ad çözümlendi mi, hedefe rota var mı, port dinliyor mu, güvenlik duvarı geçiriyor mu, TLS el sıkışması tamamlanıyor mu? Zaman aşımı sessiz engellemeyi, bağlantı reddi ise portta dinleyen olmadığını ya da kuralı düşündürür."
+  },
+  {
+    "id": "ch07-s1",
+    "chapter": 7,
+    "title": "DHCP DORA",
+    "text": "Bir cihaz ağa katıldığında önce kendisi için bir IP adresi ister. DHCP istemcisi ağa bir yayın mesajı gönderir: Discover. Aynı yayın alanındaki DHCP sunucusu bir Offer ile kullanılabilir adres, maske, ağ geçidi ve DNS bilgisini önerir. İstemci bu teklifi seçip Request gönderir; sunucu da Ack ile kiralamayı onaylar. Bu dört adım İngilizce baş harfleriyle DORA olarak anılır. Kiralama süresi boyunca cihaz adresi kullanır; süre yarısında T1, sekizde yedisinde T2 zamanlayıcıları devreye girer ve cihaz kiralığını yenilemeye çalışır. Farklı bir ağdaki sunucuya ulaşmak için yönlendiricide DHCP relay yapılandırılır. Cihaz hiç yanıt alamazsa 169.254 ile başlayan APIPA adresine düşer; bu, çoğu zaman DHCP ya da bağlantı sorununun işaretidir."
+  },
+  {
+    "id": "ch07-s2",
+    "chapter": 7,
+    "title": "DNS Çözümleme Zinciri",
+    "text": "İnsanlar alan adlarını, makineler IP adreslerini sever. DNS bu iki dünyayı birbirine bağlar. Tarayıcı bir alan adı istediğinde önce yerel önbelleğe ve işletim sistemine bakar. Yoksa istemci çözümleyicisi kök sunuculara sorar; kök, ilgili üst düzey alan sunucusunu gösterir. O sunucu yetkili alan sunucusunu işaret eder; yetkili sunucu ise alan adının A ya da AAAA kaydını döndürür. Bu özyinelemeli sorgu zincirinin sonucu TTL süresince önbellekte saklanır. A kaydı IPv4, AAAA IPv6 adresi verir; CNAME takma adı hedefe yönlendirir; MX posta sunucusunu, TXT doğrulama ve politika kayıtlarını, PTR ise ters çözümlemeyi sağlar. Gizlilik için DNS over HTTPS ve DNS over TLS kullanılabilir."
+  },
+  {
+    "id": "ch07-s3",
+    "chapter": 7,
+    "title": "NAT, CGNAT ve Port Yönlendirme",
+    "text": "NAT'ı yakından tanıyalım, çünkü port yönlendirme sorularının çoğu burada düğümlenir. Ev yönlendiricisi iç ağdaki cihazlara özel adres verir; dışarıya çıkan her bağlantıda kaynak IP ve portu kendi genel IP'si ve bir dış port ile değiştirir. Dönen yanıtta çeviri tablosuna bakıp paketi doğru iç cihaza iletir. İçerideki bir sunucuya dışarıdan erişmek istiyorsanız, yönlendiricide belirli bir dış portu o cihazın IP ve portuna yönlendirmeniz gerekir. Ancak operatörünüz CGNAT kullanıyorsa, yani size 100.64.0.0 bölü on gibi paylaşılan bir adres verdiyse, dışarıdan gelen bağlantılar sizin yönlendiricinize ulaşamaz. Bu durumda çözüm statik genel IP, IPv6 ya da tünel hizmetidir."
+  },
+  {
+    "id": "ch07-s4",
+    "chapter": 7,
+    "title": "Zaman ve Servis Arızaları",
+    "text": "Zaman, ağ servislerinin görünmeyen temelidir. NTP, cihazların saatini hiyerarşik kaynaklara göre senkronize eder; sunucular katman katman birbirini referans alır. Saat yanlışsa sertifika geçerlilik aralıkları tutmaz, Kerberos biletleri reddedilir ve log kayıtlarındaki olay sırası güvenilmez olur. Servis arızalarını ayırt etmek için belirtilere bakın: Cihazda hiç IP yoksa ya da 169.254 varsa DHCP sorunudur; IP var ama ağ geçidine ulaşılamıyorsa yerel ağ, VLAN ya da kapı sorunudur. IP adresine erişilip alan adı çözülmüyorsa DNS'e, ad çözümü olup bağlantı kurulamıyorsa rota, port ya da güvenlik duvarına bakın. Tek bir ping sonucu teşhis için yeterli değildir; her katmandan kanıt toplayın."
+  },
+  {
+    "id": "ch08-s1",
+    "chapter": 8,
+    "title": "RF Temelleri: Bant ve Kanal",
+    "text": "Kablosuz ağ, havada paylaşılan bir yol üzerinde çalışır ve bu yolun kuralları kablodakinden çok farklıdır. Wi-Fi'ın en yaygın bandı 2,4 gigahertzdir; yirmi megahertzlik kanallar geniş olduğu için yalnızca bir, altı ve on bir numaralı kanallar çakışmadan yan yana kullanılabilir. Beş gigahertz bandı çok daha fazla kanal sunar; otuz altı ile yüz kırk arasındaki kanalların bir kısmı radar kullanan dinamik frekans seçimi kanallarıdır. Altı gigahertz ise ülkemizde yalnızca 5945 ile 6425 megahertz arasında, bina içi düşük güçlü kullanım için açıktır. Daha geniş kanal daha yüksek hız verir, ama gürültüye ve parazite daha duyarlıdır. Sinyal gücü desibel-miliwatt ile, kalite ise sinyalin gürültüye oranı SNR ile ölçülür."
+  },
+  {
+    "id": "ch08-s2",
+    "chapter": 8,
+    "title": "Wi-Fi Evrimi: 6 → 7 → 8",
+    "text": "Wi-Fi standartları hız kadar verimlilik için de evrilir. Wi-Fi 6, yani 802.11ax, OFDMA ile kanalı küçük kaynak birimlerine bölerek çok sayıda cihaza aynı anda hizmet verir; MU-MIMO ve BSS renklendirme yoğun ortamlarda gecikmeyi azaltır. Wi-Fi 6E, bu özellikleri altı gigahertz bandına taşır. Wi-Fi 7, 802.11be, altı gigahertzde üç yüz yirmi megahertzlik kanallar, dört bin doksan altı QAM ve çoklu bağlantı işlemi MLO sunar; MLO aynı anda birden çok bant üzerinden bağlantı kurarak gecikmeyi ve kopmaları azaltır. Wi-Fi 8 ise henüz taslak aşamasındadır: hedefi tepe hızı artırmak değil, zorlu koşullarda güvenilirliği ve kesintisiz dolaşımı iyileştirmektir. Nihai onayı 2028 civarında beklenir."
+  },
+  {
+    "id": "ch08-s3",
+    "chapter": 8,
+    "title": "Hücre, Roaming ve Kanal Planı",
+    "text": "Bir erişim noktasının kapsadığı alana temel servis kümesi, yani BSS denir. Aynı ağ adını paylaşan birden fazla erişim noktası genişletilmiş servis kümesini oluşturur ve istemcinin zayıf sinyalli noktadan güçlü olana geçmesine dolaşım, yani roaming denir. İyi bir kanal planı, komşu erişim noktalarının aynı kanalı kullanmaması ve hücrelerin yeterli ölçüde örtüşmesi ilkesine dayanır. Örtüşme çok azsa istemci kopar; çok fazlaysa aynı kanaldaki cihazlar birbiriyle yarışır. Kapsama kadar kapasite de önemlidir: bir sınıfta elli öğrenci aynı anda bağlanıyorsa tek erişim noktası yetmez. Altı gigahertz sinyali daha çabuk zayıfladığı için aynı alanda daha fazla erişim noktası gerekir. Saha keşfi ve kapsama ölçümü bu yüzden planlamanın vazgeçilmez parçasıdır."
+  },
+  {
+    "id": "ch08-s4",
+    "chapter": 8,
+    "title": "WPA3, 802.1X ve Rogue AP",
+    "text": "Kablosuz güvenlik, havaya yayılan sinyali korumakla başlar. WPA2'nin yerini alan WPA3, kişisel ağlarda eş zamanlı kimlik doğrulama SAE ile çevrimdışı sözlük saldırılarını zorlaştırır; kurumsal ağlarda 802.1X ve EAP ile kullanıcı bazlı kimlik doğrulama yapılır. Yönetilen çerçeveleri koruyan PMF ve altı gigahertzde WPA3 zorunluluğu güvenliği pekiştirir. Sahte ya da yanlış yapılandırılmış erişim noktaları, yani rogue AP'ler, kullanıcıları ağa dahil etmeye çalışan en yaygın kablosuz tehditlerdendir. Kablosuz saldırı tespit sistemi WIPS, meşru olmayan yayınları ve kötü niyetli taklit ağları izler. Misafir ağları ayrı VLAN'a alınmalı, kurumsal ağdan izole edilmeli; istemci izolasyonu ve güncel güvenlik ilkeleri uygulanmalıdır."
+  },
+  {
+    "id": "ch09-s1",
+    "chapter": 9,
+    "title": "Tehdit Modeli ve Saldırılar",
+    "text": "Ağ güvenliği bir ürün satın almakla değil, tehditleri doğru modellemekle başlar. Korunacak üç temel özellik vardır: gizlilik, bütünlük ve erişilebilirlik. Saldırganlar hizmeti çökertmek için dağıtık hizmet reddi saldırıları düzenleyebilir, ARP ya da DNS yanıtlarını zehirleyerek trafiği ortada dinleyebilir, kaba kuvvet ya da kimlik avıyla hesapları ele geçirebilir, yanlış yapılandırılmış anahtarlar üzerinden VLAN sıçraması deneyebilir. En zayıf halka çoğu zaman teknoloji değil insandır: sosyal mühendislik ve kimlik avı e-postaları fidye yazılımı gibi büyük olayların kapısını açabilir. Savunma tek katmanlı olmaz; kullanıcı eğitimi, güncelleme, kimlik doğrulama, segmentasyon, izleme ve yedekleme birlikte derinlemesine savunmayı oluşturur."
+  },
+  {
+    "id": "ch09-s2",
+    "chapter": 9,
+    "title": "Segmentasyon ve Bölgeler",
+    "text": "Tek büyük ve düz bir ağ, bir cihaz ele geçirildiğinde saldırganın her yere rahatça yayılmasına izin verir. Segmentasyon bu yayılmayı yavaşlatır. Kullanıcı bilgisayarları, sunucular, yönetim arayüzleri, IoT cihazları, sesli telefonlar ve misafirler ayrı VLAN'lara ya da alt ağlara yerleştirilir. Dışarıya açık servisler ise kullanıcı ağından ayrı bir DMZ bölgesinde barındırılır. Bölgeler arasındaki trafik bir güvenlik duvarı ya da yönlendirici üzerindeki politikalarla denetlenir; varsayılan olarak her şeyi açmak yerine yalnızca gerekli olan kaynak ve hedeflere izin verilir. 802.1X ile ağa bağlanan cihazın kimliği doğrulanır ve uygun VLAN'a atanır; buna ağ erişim denetimi, yani NAC da eşlik eder. Sıfır güven yaklaşımı, iç ağdaki her isteği de doğrulamayı önerir."
+  },
+  {
+    "id": "ch09-s3",
+    "chapter": 9,
+    "title": "ACL ve Firewall: İlk Eşleşme",
+    "text": "Erişim kontrol listeleri ve güvenlik duvarı kuralları, paketlerin geçip geçmeyeceğine karar veren politikalarıdır. Kurallar yukarıdan aşağıya sırayla değerlendirilir ve ilk eşleşen kural kazanır; bu yüzden özel kurallar genel kuralların üstünde yazılmalıdır. Listenin sonunda genellikle görünmeyen bir hepsini reddet kuralı vardır. Bir kural kaynak ve hedef adres, protokol, kaynak ve hedef port ile yön bilgisini içerir. Örneğin misafir ağından sunucu ağına yalnızca HTTPS'e izin verip SSH'ı engellemek tipik bir segmentasyon politikasıdır. Durum bilgisi tutan güvenlik duvarı, başlatılan bağlantının dönüş trafiğini otomatik izin verir; durumsuz ACL'de dönüş yönü de ayrıca yazılmalıdır. Kural sırası ve kapsamı yanlışsa politika ya boşa çıkar ya da hizmetleri keser."
+  },
+  {
+    "id": "ch09-s4",
+    "chapter": 9,
+    "title": "Sertleştirme ve Olay Müdahalesi",
+    "text": "Ağ cihazlarını sertleştirmek, varsayılan parolaları değiştirmekle bitmez. Yönetim trafiği şifreli SSH üzerinden yapılmalı, Telnet gibi eski protokollerden kaçınılmalı; kullanılmayan portlar ve servisler kapatılmalı, yazılımlar düzenli güncellenmelidir. Kimlik doğrulama, yetkilendirme ve kayıt için AAA kullanılır; değişiklik öncesi yapılandırma yedeklenir. Kötü bir olay yaşandığında panik yerine süreç işletilir: hazırlık, tespit ve analiz, yalıtma, temizleme, kurtarma ve ders çıkarma. Olayın kapsamı, etkilenen sistemler, zaman çizelgesi ve kanıtlar düzenli kaydedilir. Kişisel veri ihlali söz konusuysa KVKK kapsamındaki bildirim yükümlülükleri de devreye girer; hukuk ve üst yönetimle iletişim kurulur."
+  },
+  {
+    "id": "ch10-s1",
+    "chapter": 10,
+    "title": "Operasyonun Altın Kuralları",
+    "text": "Bir ağı kurmak işin yalnızca başlangıcıdır; iyi işletmek daha zordur. Operasyonun ilk kuralı güncel dokümantasyondur: topoloji şemaları, IP adres planı, VLAN tabloları, cihaz envanteri ve bağlantı kayıtları her an erişilebilir olmalıdır. İkinci kural değişiklik yönetimidir: yapılandırma değişikliklerini planlamak, etkisini değerlendirmek, onay almak, yedek almak ve geri alma planını hazırlamak gerekir. Üçüncü kural yapılandırma yedeklemesidir; sorun anında cihazı yeniden kurmak yerine çalışan bir sürüme dönmek dakikalar kazandırır. Runbook denilen adım adım işletim notları, bilginin tek kişide kalmamasını sağlar. Nöbet devirleri ve olay kayıtları da bu disiplinin parçasıdır."
+  },
+  {
+    "id": "ch10-s2",
+    "chapter": 10,
+    "title": "İzleme ve Gözlemlenebilirlik",
+    "text": "Görmediğiniz sorunu çözemezsiniz. Ağ izlemeleri üç ana veri kaynağına dayanır: SNMP ajanlarından düzenli toplanan anlık metrikler, cihazların syslog ile gönderdiği olay kayıtları ve NetFlow, sFlow ya da IPFIX gibi akış kayıtları. Metrikler bağlantı hızı, paket hatası, sıcaklık ve CPU gibi anlık değerleri verir; loglar ne olduğunu ve nedenini anlatır; akış kayıtları ise kimin kime ne kadar veri gönderdiğini gösterir. Sorun çıkmadan önce normal davranışın taban çizgisini biriktirmek gerekir; böylece eşik aşımlarını fark edersiniz. İzleme tek başına yeterli değildir, uyarıların anlamlı olması için gürültüyü azaltmak ve her alarmın bir sahibi olması gerekir."
+  },
+  {
+    "id": "ch10-s3",
+    "chapter": 10,
+    "title": "Yüksek Erişilebilirlik ve Bulut",
+    "text": "Yüksek erişilebilirlik, tek bir bileşenin arızalanmasıyla hizmetin tamamen durmamasıdır. Bunun için güç, bağlantı, cihaz ve yol düzeyinde yedeklilik kurulur: çift güç kaynağı, yedekli omurga, bağlantı toplama, yönlendirme yedekliği ve yük dengeleyiciler. Felaket kurtarma planı ise iki kritik hedefi tanımlar: veri kaybına ne kadar izin verileceğini gösteren kurtarma noktası hedefi ve hizmetin ne kadar sürede döneceğini gösteren kurtarma süresi hedefi. Bulutta ağ, sanal ağlar, alt ağlar, güvenlik grupları, yönlendirme tabloları ve eşleme bağlantılarıyla tanımlanır; kurum içi ağla şifreli VPN ya da özel hatla birleşir. Bulut güvenliği paylaşılan sorumluluktur: sağlayıcı altyapıyı, müşteri ise kimlikleri, veriyi ve yapılandırmayı korur."
+  },
+  {
+    "id": "ch10-s4",
+    "chapter": 10,
+    "title": "NOC ve AIOps",
+    "text": "Bir ağ operasyon merkezi, yani NOC, günün her saati ağın nabzını izler. Alarmlar önem derecesine göre sınıflandırılır; kritik kesintiler önce ele alınır, ama her alarm hemen aksiyon gerektirmez. İyi bir triyaj şu soruları sorar: etki alanı ne kadar geniş, kaç kullanıcı etkilendi, son değişiklik neydi, benzer geçmiş olayda kök neden neydi? Alarmları kök nedene indirmek ve tekrarlayanları bastırmak zaman kazandırır. Yapay zekâ destekli operasyon araçları, anomali tespiti ve olay korelasyonunda giderek daha fazla kullanılıyor. Cisco ve Omdia'nın 2026 araştırmasına göre BT ve ağ liderlerinin yaklaşık yüzde yetmiş beşi operasyonlarda yapay zekâdan yararlandığını, yarısından fazlası üretimde ajan tabanlı sistemler çalıştırdığını belirtiyor. Ancak bu araçlar açıklanabilirlik, insan onayı ve sıkı guardrail olmadan üretimde tek başına bırakılmamalıdır."
+  },
+  {
+    "id": "ch11-s1",
+    "chapter": 11,
+    "title": "Yedi Adım ve Katman Haritası",
+    "text": "Arıza giderme bir yetenekten çok disiplinli bir süreçtir. Önce sorunu net biçimde tanımlayın: kim etkileniyor, ne zaman başladı, hangi belirtiler var? Sonra olası nedenlere dair bir hipotez kurun ve bunu kanıtlayacak testi seçin. Test sonucuna göre plan yapın, değişikliği uygulayın ve mutlaka doğrulayın. Son adımda ne yaptığınızı ve nedenini dokümante edin. Sorunu araştırırken aşağıdan yukarı katman sırasıyla ilerleyebilir, uygulamadan başlayıp aşağı inebilir ya da sorunu ikiye bölerek hangi yarıda olduğunu arayabilirsiniz. En son ne değişti sorusu çoğu zaman altın anahtardır. Belirtiyi tahminle karıştırmayın; her adımı kanıtla destekleyin."
+  },
+  {
+    "id": "ch11-s2",
+    "chapter": 11,
+    "title": "Komut Ustalığı",
+    "text": "Teşhisin en güçlü aracı komut satırıdır. Windows'ta ipconfig tüm arayüzleri, ping ve tracert temel bağlantıyı, nslookup isim çözümlemeyi, Test-NetConnection ise belirli bir portu test eder. Linux ve macOS tarafında ip addr adresleri, ip route rota tablosunu, ss dinlenen portları, dig DNS yanıtlarını, curl uygulama katmanını ve tcpdump paket düzeyini gösterir. Cisco cihazlarında show ip interface brief arayüz durumlarını, show vlan brief VLAN'ları, show mac address-table öğrenilen adresleri, show ip route ise yönlendirme tablosunu okur. Aynı komutu farklı cihazlarda çalıştırmak yerine, hangi katmana baktığınızı bilerek komut seçmek sizi birkaç dakikada sonuca götürür. Çıktıyı okumak, komutu ezberlemekten önemlidir."
+  },
+  {
+    "id": "ch11-s3",
+    "chapter": 11,
+    "title": "Saha Vakaları: Üç Bilet",
+    "text": "Üç gerçekçi bileti birlikte çözelim. İlk vakada bir masaüstü bilgisayar internete çıkamıyor ve adresi 169.254 ile başlıyor. Bu, cihazın DHCP'den adres alamadığını gösterir; kabloyu, switch portunun doğru VLAN'da olup olmadığını, DHCP kapsamını ve sunucuya erişimi kontrol ederiz. İkinci vakada öğle saatlerinde bir kattaki Wi-Fi yavaşlıyor; kanal kullanımına ve istemci sayısına bakarız, komşu erişim noktalarıyla çakışan kanalları değiştirir ve yüksek bantta daha geniş kanal planı yaparız. Üçüncü vakada bir uygulama açılmıyor ama internet çalışıyor. Sırayla ismi çözüp IP'ye ulaşır, hedef portu test eder, güvenlik duvarı ve sunucu kayıtlarını inceleriz. Aynı belirti farklı katmanlardan gelebilir; önemli olan kanıtla ilerlemektir."
+  },
+  {
+    "id": "ch11-s4",
+    "chapter": 11,
+    "title": "Biletten Kariyere",
+    "text": "Saha çalışması yalnızca sorunu çözmekle bitmez; iyi bir bilet yazmak da iştir. Bilette kullanıcının etkisini, belirtiyi, yapılan kontrolleri, kök nedeni, uygulanan çözümü ve doğrulama sonucunu kısa ve anlaşılır biçimde kaydedin. Çözemediğiniz durumda hangi katmana kadar geldiğinizi ve hangi kanıtları topladığınızı ekleyerek üst seviyeye iletin. Kullanıcıya karşı empati ve net iletişim, teknik bilgi kadar değerlidir. Mülakatta da benzer bir yöntem işe yarar: durumu anlat, görevini söyle, uyguladığın adımları açıkla, sonucu ve öğrendiğini paylaş. Böylece deneyiminizi ölçülebilir bir hikâyeye dönüştürürsünüz."
+  },
+  {
+    "id": "ch12-s1",
+    "chapter": 12,
+    "title": "Roller ve İş Pazarı",
+    "text": "IT networking'de kariyer genellikle bir basamak dizisiyle ilerler: yardım masası desteği, ağ operasyon merkezi, genç ağ uzmanı, ağ mühendisi ve mimar. Her basamakta teknik derinlik artar; ama dokümantasyon, bilet yazımı, değişiklik disiplini ve iletişim her seviyede gerekir. 2026 Türkiye ilanlarına baktığımızda işverenlerin TCP/IP, VLAN, trunk, yönlendirme, NAT, güvenlik duvarı, VPN, DNS ve DHCP bilgisinin yanında Linux komut satırı, SNMP izleme, Wireshark ve temel otomasyon becerileri beklediğini görüyoruz. Fortinet, Palo Alto ve Cisco ürün deneyimi sıkça öne çıkıyor. İngilizce teknik doküman okuyabilmek ve nöbet düzenine uyum da aranan nitelikler arasında. Sertifika kapıyı açar, fakat kapıyı açık tutan şey kanıtlanabilir beceridir."
+  },
+  {
+    "id": "ch12-s2",
+    "chapter": 12,
+    "title": "Sertifikasyon Haritası 2026–2027",
+    "text": "2026 sonu itibarıyla sertifikasyon haritasına bakalım. CompTIA Network+ sınavı şu anda N10-009 sürümüyle uygulanıyor; en fazla doksan soru, doksan dakika ve yüz ile dokuz yüz arasındaki ölçekte yedi yüz yirmi geçme notu var. Yol haritasında N10-010 sürümü için Nisan ile Haziran 2027 arası öngörülüyor; taslakta yapay zekâ okuryazarlığı öne çıkıyor. Cisco CCNA sınavı 200-301 kodlu ve 2 Şubat 2027'ye kadar 1.1 sürümüyle geçerli; 3 Şubat'tan itibaren 2.0 sürümüne geçilecek. Yeni sürümde alan ağırlıkları yüzde yirmi beş, yirmi beş, yirmi, yirmi ve on olarak yeniden düzenleniyor ve yapay zekâ destekli ağ operasyonları ayrı bir başlık olarak yer alıyor. Sürüm tarihleri resmî kaynaklardan teyit edilmelidir."
+  },
+  {
+    "id": "ch12-s3",
+    "chapter": 12,
+    "title": "12 Haftalık Plan ve Portfolyo",
+    "text": "Bu atölyeyi on iki haftalık bir plana nasıl yayabilirsiniz? İlk dört haftada ağın büyük resmini, katmanları, kablolamayı ve Ethernet'i çalışın; her bölümün laboratuvarını kendi elinizle tamamlayın. Beşinci ve sekizinci haftalar arasında IP adresleme, alt ağlar, switch, VLAN ve yönlendirmeye ağırlık verin; bol bol subnet alıştırması çözün. Dokuzuncu ve onuncu haftalarda servisler, kablosuz ve güvenliğe geçin. On birinci hafta arıza giderme vakalarına, on ikinci hafta ise final sınavına, tekrar ve portfolyoya ayrılır. Öğrendiklerinizi görünür kılmak için Packet Tracer ya da GNS3 gibi bir simülatörde üç küçük proje kurun; topoloji şemasını, yapılandırma dosyalarını ve kısa bir runbook'u bir depoda saklayın. Kanıtınız, sertifikanızın yanında konuşur."
+  },
+  {
+    "id": "ch12-s4",
+    "chapter": 12,
+    "title": "Mülakat, CV ve Kapanış",
+    "text": "Mülakatta sorulan soruların çoğu temel kavramları gerçek bir durumla birleştirmenizi ister. Örneğin kullanıcı internete çıkamıyor sorusuna katman katman bir yaklaşım anlatın; VLAN ile alt ağ arasındaki fark nedir sorusunda Katman 2 ve Katman 3 ayrımını vurgulayın. Deneyiminizi yıldız yöntemiyle anlatın: durum, görev, yaklaşım ve sonuç. Özgeçmişinize yalnızca özellik değil, sonuç ve proje yazın. Unutmayın: bu yolculuğun sonuna geldiniz ama ağlar hiç durmaz. IPv6, bulut, otomasyon ve yapay zekâ destekli operasyonlar önümüzdeki yılların dilini oluşturuyor. Buradaki on üç bölüm, on iki laboratuvar ve yüz dört soruyla güçlü bir temel kurdunuz. Şimdi laboratuvarlara dönün, komutları kendi elinizle çalıştırın ve öğrendiklerinizi küçük projelerle kanıtlayın. Sıfırdan Ağ'a hoş geldiniz."
+  }
+]

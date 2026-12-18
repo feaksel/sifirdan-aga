@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070d" />
+    <meta name="author" content="Furkan Emir Aksel" />
+    <meta
+      name="description"
+      content="Sıfırdan Ağ'a: Bir tıkın arkasındaki IT networking dünyasını sesli, animasyonlu ve altyazılı 52 sahnede öğrenin. 13 bölüm, 12 interaktif laboratuvar, 104 soru, 276 terim ve 50 kaynaklık detaylı öğrenim atölyesi."
+    />
+    <meta property="og:title" content="Sıfırdan Ağ'a — Sesli, Animasyonlu IT Networking Yolculuğu" />
+    <meta
+      property="og:description"
+      content="Bir tıkın yolculuğundan veri merkezine: 13 bölüm, 52 sesli animasyon sahnesi, 12 laboratuvar ve 66 alt bölümlük detaylı öğrenim."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://feaksel.github.io/sifirdan-aga/" />
+    <meta property="og:image" content="https://feaksel.github.io/sifirdan-aga/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sıfırdan Ağ'a — Sesli, Animasyonlu IT Networking Yolculuğu" />
+    <meta
+      name="twitter:description"
+      content="13 bölüm, 52 sesli animasyon sahnesi, 12 laboratuvar ve 104 soruyla IT networking'i sıfırdan öğren."
+    />
+    <meta name="twitter:image" content="https://feaksel.github.io/sifirdan-aga/og.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Sıfırdan Ağ'a — Sesli, Animasyonlu IT Networking Yolculuğu</title>
+  </head>
+  <body class="cover-open">
+    <div id="app" data-cover="true">
+      <!-- ================= KAPAK ================= -->
+      <section id="cover" class="cover" aria-label="Kapak">
+        <canvas id="cover-canvas" class="cover-canvas" aria-hidden="true"></canvas>
+        <div class="cover-inner">
+          <div class="cover-topline">
+            <span class="topline-dot"></span>
+            <span>IT'YE YENİ BAŞLAYANLAR İÇİN GÖRSEL DERS</span>
+            <span class="topline-sep"></span>
+            <span>13 BÖLÜM · 52 SAHNE</span>
+          </div>
+          <p class="cover-kicker">BİR TIKTAN VERİ MERKEZİNE <span>1969 → 2026</span></p>
+          <h1 class="cover-title" aria-label="Sıfırdan Ağ'a">
+            <span class="line">SIFIRDAN</span>
+            <span class="line grad">AĞ'A</span>
+          </h1>
+          <p class="cover-sub">
+            Parmağınız ekrana değdiğinde başlayan görünmez yolculuğu, en temel kablodan bulut ağlarına ve
+            yapay zekâ destekli NOC'lara kadar <strong>sesli ve animasyonlu</strong> bir serüvenle çözün.
+            Her sahnenin ardından <strong>detaylı ders, laboratuvar ve saha vakaları</strong> sizi bekliyor.
+          </p>
+          <div class="cover-meta" id="cover-meta">
+            <div><strong id="meta-chapters">13</strong><span>BÖLÜM</span></div>
+            <div><strong id="meta-scenes">52</strong><span>SAHNE</span></div>
+            <div><strong id="meta-duration">≈ 34 dk</strong><span>SESLİ ANLATIM</span></div>
+            <div><strong>12</strong><span>LABORATUVAR</span></div>
+          </div>
+          <div class="cover-cta">
+            <button id="btn-start" class="btn primary big">
+              <span data-icon="play" data-size="20"></span>
+              <span class="btn-text"><strong>Yolculuğu Başlat</strong><small>Sesli · Altyazılı · Türkçe</small></span>
+            </button>
+            <button id="btn-browse" class="btn ghost big">
+              <span data-icon="layers" data-size="18"></span>
+              <span>Bölümlere Göz At</span>
+            </button>
+          </div>
+          <button id="cover-resume" class="cover-resume" hidden>
+            <span data-icon="history" data-size="15"></span>
+            <span id="cover-resume-text">Kaldığın yerden devam et</span>
+            <span data-icon="arrowRight" data-size="15"></span>
+          </button>
+          <a id="cover-academy" class="cover-academy" href="./akademi.html#/">
+            <span data-icon="bookOpen" data-size="15"></span>
+            <span><strong>Detaylı Öğrenim Atölyesi</strong> · 66 alt bölüm, 12 laboratuvar, 104 soru, final sınavı</span>
+            <span data-icon="arrowRight" data-size="14"></span>
+          </a>
+          <div class="cover-foot">
+            <span>Ses: Türkçe nöral anlatım</span><span class="dot-sep">·</span>
+            <span>Kelime kelime altyazı</span><span class="dot-sep">·</span>
+            <span>276 terimlik sözlük</span><span class="dot-sep">·</span>
+            <span>12 interaktif laboratuvar</span>
+          </div>
+        </div>
+        <div class="cover-version">v1.0 <span>/</span> 2026</div>
+      </section>
+
+      <!-- ================= SİNEMA ================= -->
+      <div id="cinema" class="cinema" aria-hidden="true">
+        <header class="topbar">
+          <button id="brand-home" class="brand" title="Kapak ekranına dön">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M5 23c3.6-8.8 7.2-13.2 11-13.2S20.8 23 27 12" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+                <circle cx="5" cy="23" r="2.4" fill="currentColor"/><circle cx="16" cy="9.8" r="2.4" fill="currentColor"/><circle cx="27" cy="12" r="2.4" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="brand-text">SIFIRDAN AĞ'A</span>
+            <span class="brand-sub">SESLİ NETWORKING ANSİKLOPEDİSİ</span>
+          </button>
+          <nav class="top-actions" aria-label="Ana menü">
+            <button id="btn-chapters" class="top-btn" title="Bölümler (B)">
+              <span data-icon="layers" data-size="16"></span><span>Bölümler</span>
+            </button>
+            <a id="btn-lab" class="top-btn" href="./akademi.html#/lab" title="İlgili laboratuvarı aç (L)">
+              <span data-icon="flask" data-size="16"></span><span>Laboratuvar</span>
+            </a>
+            <a id="btn-academy" class="top-btn primary" href="./akademi.html#/" title="Detaylı Öğrenim Atölyesi">
+              <span data-icon="book" data-size="16"></span><span>Detaylı Öğrenim</span>
+            </a>
+          </nav>
+        </header>
+
+        <main class="workspace">
+          <div class="stage-wrap">
+            <div class="stage-bg-glow" aria-hidden="true"></div>
+            <div class="stage-stack">
+              <div class="stage-frame" id="stage-frame">
+                <canvas id="stage-canvas" width="1600" height="900" aria-label="Animasyonlu ders sahnesi"></canvas>
+                <div class="frame-grain" aria-hidden="true"></div>
+
+                <div id="chapter-announce" class="chapter-announce" aria-hidden="true">
+                  <div class="ann-no" id="ann-no">01</div>
+                  <div class="ann-kicker" id="ann-kicker">BÖLÜM</div>
+                  <div class="ann-title" id="ann-title">Katmanlar ve Kapsülleme</div>
+                  <div class="ann-line"></div>
+                  <div class="ann-sub" id="ann-sub"></div>
+                </div>
+
+                <div id="end-card" class="end-card" aria-hidden="true"></div>
+                <div id="stage-toast" class="stage-toast" role="status"></div>
+              </div>
+              <div id="captions" class="captions" aria-live="off"></div>
+            </div>
+          </div>
+
+          <footer id="console" class="console" aria-label="Oynatma konsolu">
+            <div id="timeline" class="timeline" tabindex="0" role="slider" aria-label="Bölüm zaman çizelgesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="tl-track" id="tl-track"></div>
+              <div class="tl-tip" id="tl-tip"></div>
+            </div>
+            <div class="console-row">
+              <div class="console-left">
+                <button id="btn-prev" class="icon-btn" title="Önceki sahne (Shift + ←)" aria-label="Önceki sahne">
+                  <span data-icon="skipBack" data-size="18"></span>
+                </button>
+                <button id="btn-play" class="play-btn" title="Oynat / Duraklat (Boşluk)" aria-label="Oynat">
+                  <span id="play-icon" data-icon="play" data-size="20"></span>
+                </button>
+                <button id="btn-next" class="icon-btn" title="Sonraki sahne (Shift + →)" aria-label="Sonraki sahne">
+                  <span data-icon="skipForward" data-size="18"></span>
+                </button>
+                <div class="now">
+                  <span id="now-scene" class="now-scene">BÖLÜM 00 · SAHNE 1 / 4</span>
+                  <strong id="now-title" class="now-title">Bir Tıkın Yolculuğu</strong>
+                </div>
+              </div>
+              <div class="console-right">
+                <span id="time-label" class="time-label" aria-live="off">00:00 / 00:00</span>
+                <button id="btn-speed" class="pill-btn mono" title="Oynatma hızı (S)">1×</button>
+                <button id="btn-cc" class="pill-btn on" title="Altyazılar (C)">CC</button>
+                <button id="btn-mute" class="icon-btn small" title="Sesi aç / kapat (M)" aria-label="Sesi kapat">
+                  <span id="mute-icon" data-icon="volume" data-size="17"></span>
+                </button>
+                <button id="btn-deep" class="pill-btn accent" title="Derinleşme panelini aç (D)">
+                  <span data-icon="bookOpen" data-size="15"></span><span class="pill-label">Derinleşme</span>
+                </button>
+                <button id="btn-full" class="icon-btn small" title="Tam ekran (F)" aria-label="Tam ekran">
+                  <span data-icon="expand" data-size="17"></span>
+                </button>
+              </div>
+            </div>
+          </footer>
+        </main>
+
+        <div id="scrim" class="scrim" aria-hidden="true"></div>
+
+        <!-- Bölümler çekmecesi -->
+        <aside id="sidebar" class="drawer drawer-left" aria-label="Bölümler" aria-hidden="true">
+          <div class="drawer-head">
+            <div>
+              <span class="drawer-kicker">İÇİNDEKİLER</span>
+              <h2>Bölümler</h2>
+            </div>
+            <button class="drawer-close icon-btn" data-close-drawer aria-label="Kapat"><span data-icon="x" data-size="18"></span></button>
+          </div>
+          <div class="sidebar-summary" id="sidebar-summary"></div>
+          <div class="sidebar-list" id="sidebar-list"></div>
+          <div class="sidebar-foot">
+            <div class="sidebar-academy">
+              <a href="./akademi.html#/"><span data-icon="bookOpen" data-size="14"></span> Detaylı Öğrenim Atölyesi</a>
+              <a href="./akademi.html#/lab"><span data-icon="flask" data-size="14"></span> 12 Laboratuvar</a>
+              <a href="./akademi.html#/sinav"><span data-icon="trophy" data-size="14"></span> Final Sınavı</a>
+            </div>
+            <button id="btn-reset-progress" class="text-btn"><span data-icon="rotate" data-size="14"></span> İlerlemeyi sıfırla</button>
+            <span>İlerlemeniz bu tarayıcıda saklanır.</span>
+          </div>
+        </aside>
+
+        <!-- Ansiklopedi çekmecesi -->
+        <aside id="encyclopedia" class="drawer drawer-right" aria-label="Ansiklopedi" aria-hidden="true">
+          <div class="drawer-head ency-head">
+            <div>
+              <span class="drawer-kicker" id="ency-kicker">ANSİKLOPEDİ</span>
+              <h2 id="ency-title">Derinleşme</h2>
+            </div>
+            <button class="drawer-close icon-btn" data-close-drawer aria-label="Kapat"><span data-icon="x" data-size="18"></span></button>
+          </div>
+          <div class="ency-tabs" role="tablist" aria-label="Ansiklopedi sekmeleri">
+            <button class="ency-tab active" data-tab="deep" role="tab" aria-selected="true" aria-controls="ency-body" id="ency-tab-deep">Derinleşme</button>
+            <button class="ency-tab" data-tab="quiz" role="tab" aria-selected="false" aria-controls="ency-body" id="ency-tab-quiz">Mini Test</button>
+            <button class="ency-tab" data-tab="glossary" role="tab" aria-selected="false" aria-controls="ency-body" id="ency-tab-glossary">Sözlük</button>
+            <button class="ency-tab" data-tab="commands" role="tab" aria-selected="false" aria-controls="ency-body" id="ency-tab-commands">Komutlar</button>
+            <button class="ency-tab" data-tab="sources" role="tab" aria-selected="false" aria-controls="ency-body" id="ency-tab-sources">Kaynakça</button>
+          </div>
+          <div class="ency-body" id="ency-body" role="tabpanel" aria-labelledby="ency-tab-deep"></div>
+        </aside>
+      </div>
+      <div id="sr-status" class="sr-only" aria-live="polite"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
