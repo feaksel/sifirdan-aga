@@ -190,7 +190,7 @@ sifirdan-aga/
 │  ├─ QA-RAPORU.md                 Test/görsel QA sonuçları, 15 maddelik bulgu-giderme günlüğü
 │  └─ qa/                          Ekran görüntüleri + kontak sayfaları
 ├─ LICENSE                         MIT (kod) + eğitim içeriği atıf notu
-└─ .github/workflows/deploy.yml    verify → build → GitHub Pages
+└─ .github/workflows/deploy.yml    verify → test (260+122) → build → GitHub Pages
 ```
 
 ## Teknik Mimari

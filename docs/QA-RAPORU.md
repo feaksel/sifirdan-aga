@@ -21,7 +21,7 @@
 | Mobil / tablet taşma | Test edilen tüm ekranlarda **0 px** yatay taşma; mobil/tablet altyazıları sahnenin altındaki ayrı bantta |
 | Seslendirme | 52 MP3 · **2.795,2 sn = 46 dk 35 sn** · 5.067 kelime zamanlaması · `edge-tts / tr-TR-AhmetNeural` + ffmpeg -16 LUFS mastering |
 | Üretim derlemesi (`npm run build`) | Başarılı; yalnızca Vite'ın 500 KB chunk bilgilendirmesi var (tek sayfa uygulaması, tüm içerik çevrimdışı) |
-| GitHub Pages dağıtımı | `verify → build → deploy` workflow'u başarılı; canlı sitede **382 / 382** test geçti |
+| GitHub Pages dağıtımı | `verify → test (Akademi 260 + Sinema 122) → deploy` workflow'u başarılı (Ubuntu runner, Node 22); canlı sitede **382 / 382** test geçti |
 
 ---
 
