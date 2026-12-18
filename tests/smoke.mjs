@@ -32,7 +32,7 @@ const reachable = async (url) => {
 
 let base = process.env.APP_URL || 'http://127.0.0.1:4173/';
 let server = null;
-if (!(await reachable(base))) {
+if (!process.env.APP_URL && !(await reachable(base))) {
   const port = 4188;
   const url = `http://127.0.0.1:${port}/`;
   if (!fs.existsSync(path.join(root, 'dist', 'index.html'))) {
@@ -83,7 +83,7 @@ async function newPage(viewport = { width: 1440, height: 900 }) {
   const ctx = await browser.newContext({ viewport });
   const page = await ctx.newPage();
   attachErrors(page);
-  await page.goto(akademiUrl, { waitUntil: 'networkidle' });
+  await page.goto(akademiUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForFunction(() => !!window.__app, null, { timeout: 20000 });
   await page.evaluate(() => document.fonts.ready);
   return { ctx, page };

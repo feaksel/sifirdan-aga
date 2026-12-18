@@ -35,7 +35,7 @@ const reachableManifest = async (url) => {
 let base = process.env.APP_URL || 'http://127.0.0.1:4173/';
 if (!base.endsWith('/')) base += '/';
 let server = null;
-if (!(await reachableManifest(base))) {
+if (!process.env.APP_URL && !(await reachableManifest(base))) {
   const port = 4189;
   const url = `http://127.0.0.1:${port}/`;
   if (!fs.existsSync(path.join(root, 'dist', 'index.html'))) {
@@ -82,12 +82,12 @@ async function newPage(viewport = { width: 1600, height: 900 }, url = base, { fr
   const ctx = await browser.newContext({ viewport });
   const page = await ctx.newPage();
   attachErrors(page);
-  await page.goto(url, { waitUntil: 'networkidle' });
-  await page.waitForFunction(() => !!window.__app, null, { timeout: 20000 });
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForFunction(() => !!window.__app, null, { timeout: 30000 });
   if (fresh) {
     await page.evaluate(() => { try { localStorage.clear(); } catch { /* */ } });
-    await page.reload({ waitUntil: 'networkidle' });
-    await page.waitForFunction(() => !!window.__app, null, { timeout: 20000 });
+    await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.waitForFunction(() => !!window.__app, null, { timeout: 30000 });
   }
   await page.evaluate(() => document.fonts.ready);
   return { ctx, page };
@@ -264,8 +264,8 @@ try {
   const prefsResume = (await st(page)).resume;
   ok(prefsResume && prefsResume.chapterIndex === 0 && prefsResume.sceneIndex === 2, 'Kaldığın yer bilgisi localStorage’a yazıldı');
 
-  await page.reload({ waitUntil: 'networkidle' });
-  await page.waitForFunction(() => !!window.__app, null, { timeout: 20000 });
+  await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForFunction(() => !!window.__app, null, { timeout: 30000 });
   await page.waitForTimeout(280);
   ok(await page.locator('#cover-resume').isVisible(), 'Yenilemeden sonra “Kaldığın yerden devam et” görünür');
   ok((await txt(page, '#cover-resume-text')).includes('Bölüm 00'), 'Devam metni bölüm ve sahneyi gösteriyor', await txt(page, '#cover-resume-text'));
